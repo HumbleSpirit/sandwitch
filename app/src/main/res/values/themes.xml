@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.Sandwitch" parent="Theme.MaterialComponents.DayNight">
+        <item name="colorPrimary">@color/material_blue_500</item>
+        <item name="colorSecondary">@color/material_teal_500</item>
+        <item name="colorTertiary">@color/material_pink_500</item>
+    </style>
+</resources>

@@ -1,0 +1,160 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                         SANDWITCH v1.0 - QUICK START                        ║
+║                     Android Remote Machine Control App                       ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+📱 WHAT IS SANDWITCH?
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+An Android app to control your Linux and Windows machines from your phone:
+  🚀 Wake-on-LAN (WoL)     - Start machines from sleep/shutdown
+  🔌 SSH Shutdown          - Shutdown machines remotely
+  🔍 LAN Discovery         - Find available machines on network
+  🎛️  Machine Management    - Pre-configured with your machines
+
+📦 PRE-CONFIGURED MACHINES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1️⃣  Linux Server
+    IP:   192.168.178.130
+    MAC:  d4:be:d9:b7:e1:0c
+    User: user
+
+2️⃣  Windows PC  
+    IP:   192.168.178.20
+    MAC:  38:F3:AB:8C:8D:79
+    User: Administrator
+
+🛠️  HOW TO BUILD & INSTALL (Choose ONE)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+OPTION 1: Android Studio (Recommended - Easiest) ⭐
+────────────────────────────────────────────────────
+1. Download Android Studio: https://developer.android.com/studio
+2. Open project: File → Open → /home/sergey/sandwitch
+3. Build: Build → Build APK(s)
+4. Install: adb install app/build/outputs/apk/debug/sandwitch-debug-1.0.apk
+
+Time: ~15 minutes
+
+
+OPTION 2: Command Line (For experts)
+──────────────────────────────────────
+1. Open terminal
+2. Run: cd /home/sergey/sandwitch
+3. Run: ./gradlew assembleDebug
+4. Run: adb install app/build/outputs/apk/debug/sandwitch-debug-1.0.apk
+
+Time: ~5 minutes
+
+
+OPTION 3: Online Builder (No setup)
+─────────────────────────────────────
+1. Zip project: zip -r sandwitch.zip /home/sergey/sandwitch
+2. Visit: https://www.onlineapkbuilder.com
+3. Upload sandwitch.zip
+4. Download APK
+5. Install: adb install sandwitch-debug-1.0.apk
+
+Time: ~10 minutes
+
+
+📋 DETAILED GUIDES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+See these files for detailed info:
+
+  INSTALLATION_GUIDE.md   ← Build and install instructions (START HERE!)
+  README.md              ← Features and API documentation
+  APK_BUILD_GUIDE.md     ← Technical build details
+  BUILD_MANIFEST.md      ← Build configuration details
+
+
+🚀 AFTER INSTALLATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. Grant permissions when prompted
+2. Update SSH passwords (currently placeholder)
+3. Test SSH connectivity
+4. Test Wake-on-LAN
+5. Test LAN discovery
+
+
+⚙️  REQUIREMENTS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Build Requirements:
+  ✓ Java 8+ (for compilation)
+  ✓ Android SDK (or Android Studio)
+  ✓ Gradle 3.6.4+ (included via wrapper)
+
+Runtime Requirements:
+  ✓ Android 5.0+ (API 21+)
+  ✓ Network connectivity
+  ✓ SSH servers on target machines
+  ✓ WoL enabled on target machines
+
+
+🎯 QUICK TEST
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+After installation:
+  1. Open app
+  2. See pre-configured machines
+  3. Click "Test SSH" button
+  4. Try "Send WoL" to wake a machine
+  5. Try "Discover Machines" to scan network
+
+
+❓ TROUBLESHOOTING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Issue: "You can't install the app on your device"
+→ This APK needs compilation with Android SDK first!
+→ Follow INSTALLATION_GUIDE.md for proper build steps
+
+Issue: App crashes
+→ Check logcat: adb logcat | grep sandwitch
+→ Verify SSH servers running on target machines
+
+Issue: Can't connect to machines
+→ Verify SSH is running: systemctl status ssh (Linux)
+→ Or enable OpenSSH Server (Windows)
+→ Check network connectivity: ping 192.168.178.130
+
+
+📁 PROJECT STRUCTURE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+sandwitch/
+├── app/src/main/
+│   ├── java/com/sandwitch/
+│   │   ├── MainActivity.java
+│   │   ├── model/Machine.java
+│   │   ├── data/MachineConfig.java
+│   │   └── network/
+│   │       ├── WakeOnLanManager.java
+│   │       ├── SshManager.java
+│   │       ├── LanDiscovery.java
+│   │       └── WinRmManager.java
+│   └── res/
+│       ├── layout/activity_main.xml
+│       └── values/{strings.xml, themes.xml}
+├── build.gradle
+├── settings.gradle
+├── README.md
+└── INSTALLATION_GUIDE.md  ← START HERE!
+
+
+💡 TIPS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+• Android Studio handles everything automatically - recommended!
+• First build takes 10-15 min, subsequent builds ~2-3 min
+• Ensure SSH is configured on target machines before testing
+• WoL requires same network (LAN) as target machines
+• Use SSH key authentication for better security (instead of password)
+
+
+🎓 LEARN MORE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Read the documentation:
+  - README.md for feature details
+  - INSTALLATION_GUIDE.md for build instructions
+  - Source code comments for implementation details
+
+
+═══════════════════════════════════════════════════════════════════════════════
+Ready to build? Follow INSTALLATION_GUIDE.md!
+═══════════════════════════════════════════════════════════════════════════════

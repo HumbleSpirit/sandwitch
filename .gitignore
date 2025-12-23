@@ -1,0 +1,50 @@
+# Build directories
+build/
+.gradle/
+gradle/
+.idea/
+*.apk
+dist/
+
+# System files
+.DS_Store
+.classpath
+.project
+.settings/
+.vscode/
+*.swp
+*.swo
+*~
+.class
+*.jar
+*.war
+*.ear
+
+# Android specific
+.android/
+*.iml
+local.properties
+proguard-mapping.txt
+
+# IDE
+.idea/
+*.iml
+out/
+
+# Build logs
+*.log
+docker_build.log
+build.log
+
+# Node dependencies (if any)
+node_modules/
+npm-debug.log
+
+# Coverage
+coverage/
+.nyc_output/
+
+# Temporary
+apk_build/
+manual_build/
+app-debug.apk
